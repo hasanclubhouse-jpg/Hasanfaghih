@@ -1,0 +1,24 @@
+ assetSelectors.forEach(selectorId => {
+                const selectElement = document.getElementById(selectorId);
+                if (selectElement && selectElement.value !== '0') {
+                    totalEstimatedAssets += ASSET_VALUES[selectElement.value];
+                }
+            });
+
+            // Update display for total assets
+            totalAssetsSpan.textContent = totalEstimatedAssets.toLocaleString('fa-IR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+            // Calculate consultation fee with minimum
+            let consultationFee = totalEstimatedAssets * CONSULTATION_FEE_PERCENTAGE * 1000; // Convert to million Toman
+            consultationFee = Math.max(consultationFee, MIN_CONSULTATION_FEE_MILLION); // Apply minimum fee
+            consultationFeeSpan.textContent = consultationFee.toLocaleString('fa-IR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+            // Ensure calculation result is visible if values are non-zero
+            if (totalEstimatedAssets > 0 || consultationFee > 0) {
+                document.getElementById('calculationResult').classList.remove('hidden');
+            } else {
+                document.getElementById('calculationResult').classList.add('hidden');
+            }
+        }
+
+        //
